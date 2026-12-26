@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Français 6e AP · Palier 3 – Semaine 1 | Cours Interactif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="brand-btn" id="btnHomeLogo" title="Retour à l'accueil">
+          <span class="brand-badge">6e</span>
+          <div class="brand-text">
+            <strong>Français 6e AP</strong>
+            <span>Palier 3 · Semaine 1</span>
+          </div>
+        </button>
+      </div>
+
+      <nav class="topnav" id="topNav" aria-label="Navigation principale">
+        <button class="nav-pill active" data-route="home">
+          <span class="nav-icon">🏠</span><span>Accueil</span>
+        </button>
+        <button class="nav-pill" data-route="vocab" data-color="amber">
+          <span class="nav-icon">📚</span><span>Vocabulaire</span>
+        </button>
+        <button class="nav-pill" data-route="oral" data-color="coral">
+          <span class="nav-icon">🗣️</span><span>Oral</span>
+        </button>
+        <button class="nav-pill" data-route="lecture" data-color="emerald">
+          <span class="nav-icon">📖</span><span>Lecture</span>
+        </button>
+        <button class="nav-pill" data-route="langue" data-color="indigo">
+          <span class="nav-icon">⚙️</span><span>Langue</span>
+        </button>
+        <button class="nav-pill" data-route="ecrit" data-color="purple">
+          <span class="nav-icon">✍️</span><span>Écrit</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="tool-btn lang-toggle" id="btnToggleArabic" title="Afficher ou masquer les traductions arabes">
+          <span class="lang-dot"></span>
+          <span id="labelArabicToggle" dir="ltr">FR · <span class="ar" dir="rtl">عربي</span></span>
+        </button>
+        <button class="tool-btn icon-only" id="btnToggleSound" title="Activer / couper les sons">
+          <span id="iconSound">🔊</span>
+        </button>
+        <div class="stars-badge" title="Étoiles gagnées">
+          <span class="star-icon">⭐</span>
+          <span id="starsCount">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main class="main-container" id="mainView" role="main"></main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navigation mobile">
+      <button class="bnav-btn active" data-route="home"><span>🏠</span><small>Accueil</small></button>
+      <button class="bnav-btn" data-route="vocab"><span>📚</span><small>Vocab</small></button>
+      <button class="bnav-btn" data-route="oral"><span>🗣️</span><small>Oral</small></button>
+      <button class="bnav-btn" data-route="lecture"><span>📖</span><small>Lecture</small></button>
+      <button class="bnav-btn" data-route="langue"><span>⚙️</span><small>Langue</small></button>
+      <button class="bnav-btn" data-route="ecrit"><span>✍️</span><small>Écrit</small></button>
+    </nav>
+  </div>
+
+  <!-- Tooltip Popup for Reading Glossary -->
+  <div class="glossary-tooltip hidden" id="glossaryTooltip" role="dialog" aria-live="polite">
+    <div class="gt-head">
+      <strong id="gtWord"></strong>
+      <button class="gt-speak" id="gtSpeakBtn" title="Écouter la prononciation">🔊</button>
+      <button class="gt-close" id="gtCloseBtn" title="Fermer">✕</button>
+    </div>
+    <p class="gt-fr" id="gtFr"></p>
+    <p class="gt-ar ar" dir="rtl" lang="ar" id="gtAr"></p>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
